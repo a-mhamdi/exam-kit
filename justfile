@@ -1,8 +1,8 @@
 src := "exam.typ"
 out := "exam.pdf"
 
-build:
-    typst compile {{ src }} {{ out }}
+me:
+    typst watch --input show-answer=true {{ src }} {{ out + ".pdf"}}
 
-watch:
-    typst watch {{ src }} {{ out }}
+student:
+    typst watch --input show-answer=false {{ src }} {{ "NoAns-" + out}}

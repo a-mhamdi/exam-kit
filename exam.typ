@@ -1,4 +1,3 @@
-// #let show-answer = (shown: true)
 #let show-answer = (
   shown: sys.inputs.at("show-answer", default: "false") == "true",
 )
@@ -60,7 +59,7 @@
 
 /* TEMPLATE  */
 /*
-/* START OF TASK */
+// START OF TASK
 #task(topic: none, time: 10)[
   #part(points: 2)[QUESTION
     #dottedlines(..show-answer, n: 5, gap: 16pt)
@@ -75,8 +74,8 @@
   ]  // end of part
 
   #part(points: 1)[
-    #mcq(..show-answer, layout: h, answer: (2,))[a][b][c][d]
+    #mcq(..show-answer, layout: v, answer: (1,4))[a][b][c][d]
   ]  // end of part
 ]
-/* END OF TASK */
+// END OF TASK
 */

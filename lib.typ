@@ -249,68 +249,32 @@
     ]]
 
   let preface = text[
-    #v(5pt) // .. numbered from *1* to #context [*#counter(page).final().first()*]
+    #v(5pt)
 
-	This document consists of #context [*#counter(page).final().first()*] pages. Please check that your copy is complete and report any missing page immediately. The #context [*#task-counter.final().first()*] tasks are independent and may be solved in any order. The following rules apply:
+    This document consists of #context [*#counter(page).final().first()*] pages. Please check that your copy is complete and report any missing page immediately. The #context [*#task-counter.final().first()*] tasks are independent and may be solved in any order. The following rules apply:
 
-	#enum(numbering: "①", indent: 4pt, body-indent: 8pt, spacing: 10pt,
-		[*One handwritten, double-sided A4 sheet* is allowed.],
-		[*No electronic devices* may be used, except for a non-programmable calculator.],
-		[*Round all numerical results* to #underline[three decimal places].],
-		[*Justify your reasoning* to receive full credit.],
-		[*Correct solutions* earn the points indicated, with no negative marking.],
-		[*Write only* on the answer sheets: anything written on this exam paper will be ignored.]
+  	#enum(numbering: "①", indent: 4pt, body-indent: 8pt, spacing: 10pt,
+  		[*One handwritten, double-sided A4 sheet* is allowed.],
+  		[*No electronic devices* may be used, except for a non-programmable calculator.],
+  		[*Round all numerical results* to #underline[three decimal places].],
+  		[*Justify your reasoning* to receive full credit.],
+  		[*Correct solutions* earn the points indicated, with no negative marking.],
+  		[*Write only* on the answer sheets: anything written on this exam paper will be ignored.]
 	)
 
 	#align(center)[#image("ornament.svg", width: 55%)]
   ]
 
-  // Grading table
-  /*
-    let gradetable(entries) = {
-    // let points =
-    let total = entries.map(e => e.at(1)).sum()
-    table(
-    columns: entries.len() + 1,
-    align: center,
-    stroke: 0.6pt,
-    inset: (x: 7pt, y: 7pt),
-    ..entries.map(e => [*T#e.at(0)*]),
-    [*Total*],
-    ..entries.map(e => [#e.at(1)]),
-    [#total],
-    ..entries.map(_ => []),
-    [],
-    )
-    }
-    */
-
   exam-header(..docData)
-
   preface
-
-  /*
-    align(center + horizon)[#gradetable((
-    (1, 5),
-    (2, 5),
-    (3, 5),
-    (4, 5),
-    ))]*/
-
-
   docBody
-
 }
 
 /* ANSWER DOCUMENT */
 #let mcqDoc(docData, docMCQ) = {
-
   pagebreak()
-
   [#metadata(none)<task:ans-doc>]
-
   show strong: set text(weight: 250)
-
   show: codly-init.with()
   codly(languages: codly-languages, zebra-fill: none)
 
@@ -352,12 +316,10 @@
     let pageAnsDoc = counter(page).at(loc).first()
     let p = counter(page).get().first()
     if calc.rem(p - pageAnsDoc, 4) == 0 {
-    // align(center)[#text(weight: "bold", size: 14pt)[✦ ANSWER DOCUMENT ✦]]
       ansDoc(..docData)
     } else {
       v(2cm)
       align(center + horizon)[#box(radius: 5pt, stroke: 1pt, inset: 10pt)[#text(weight: "medium", size: 12pt)[DO NOT WRITE ANYTHING HERE]]\ #v(10pt)]
-
     }
     grid(columns: 2, align: center, [✀], line(length: 98%, stroke: (dash: "dashed")))
     v(-1.5cm)
@@ -372,7 +334,5 @@
 	)[
 	  From this page onward, mark or write your answers directly on the exam paper, and hand in all remaining pages. This replaces the earlier instruction to use the separate answer sheet.
 	]
-
   docMCQ
-
 }
